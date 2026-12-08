@@ -49,12 +49,14 @@ def send_telegram_message(message):
         })
     }
     try:
-        r = requests.post(url, data=payload)
-        print("DEBUG: Sending to Telegram...")
-        print("DEBUG: Telegram status code:", r.status_code)
-        print("DEBUG: Telegram response:", r.text)
+        response = requests.post(url, data=payload, timeout=15)
+        response.raise_for_status()
+        return True
     except Exception as e:
-        print("Telegram error:", e)
+        # Do not log email content or Telegram response bodies; they can contain
+        # private sender and message details.
+        print("Telegram notification failed:", type(e).__name__)
+        return False
 
 def check_email():
     try:
@@ -65,7 +67,6 @@ def check_email():
         email_ids = data[0].split()
         print(f"DEBUG: UNSEEN emails found: {len(email_ids)}")
         for num in email_ids:
-            print(f"DEBUG: Fetching email ID {num.decode()}")
             update_stats(processed=1)
             result, msg_data = mail.fetch(num, "(RFC822)")
             raw_email = msg_data[0][1]
@@ -95,11 +96,12 @@ def check_email():
 📌 <b>Subject:</b> {subject_escaped}
 ⏰ <b>Received:</b> {timestamp}
 📝 <b>Preview:</b> {preview_escaped} """
-            print(f"DEBUG: Sending email -> From: {from_escaped}, Subject: {subject_escaped}")
-            send_telegram_message(text)
-            save_last_email(from_, subject)
-            update_stats(sent=1)
-            mail.store(num, '+FLAGS', '\\Seen')
+            if send_telegram_message(text):
+                save_last_email(from_, subject)
+                update_stats(sent=1)
+                mail.store(num, '+FLAGS', '\\Seen')
+            else:
+                print("Email left unread because Telegram delivery failed")
         mail.logout()
     except Exception as e:
         print("Email check error:", e)
