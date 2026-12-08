@@ -1,182 +1,60 @@
-# 📬 MailBotX
+# MailBotX
 
-![Python](https://img.shields.io/badge/Python-3.11-blue) 
+![Python](https://img.shields.io/badge/Python-3.10%2B-blue)
 ![Telegram](https://img.shields.io/badge/Telegram-Bot-green)
 ![License](https://img.shields.io/badge/License-MIT-yellow)
 
-**Author:** [KristiyanGeorgiev1996 - Chris]  
-**License:** MIT License (MIT)  
+MailBotX is a personal Telegram email notifier. It checks a Gmail inbox for unread messages and sends a formatted notification to a configured Telegram chat.
 
----
+For installation and setup, use the repository's [installation guide](../docs/installation.md) and [environment variable guide](../docs/env.md). This application lives in `MailBotX-src/`, and its runtime dependencies are listed in `requirements.txt` in this folder.
 
-## 📝 Description
+## Features
 
-This is a **personal project** created to automatically notify about new Gmail emails directly in Telegram.  
+- Checks Gmail for unread (`UNSEEN`) messages every 10 minutes.
+- Sends the sender, subject, time, and a short text preview to Telegram.
+- Escapes HTML-sensitive characters before sending formatted messages.
+- Adds a button that opens Gmail.
+- Marks a message as read only after Telegram accepts the notification.
+- Stores the last successfully sent email and basic statistics in local JSON files.
+- Lets the owner pause or resume notifications and inspect status, the last email, and statistics through Telegram commands.
 
-The bot checks the mailbox every 10 minutes, sends new messages **nicely formatted** with preview and timestamp, and supports management via Telegram commands.  
+## Telegram commands
 
-💡 This project is intended for personal use and learning. Licensed under MIT – it can be used freely, but the authorship remains with me.
+| Command | Description |
+| --- | --- |
+| `/start` | Resume email notifications |
+| `/stop` | Pause email notifications |
+| `/status` | Show notification status and check interval |
+| `/last` | Show the last email sent to Telegram |
+| `/stats` | Show email statistics |
+| `/test` | Send a test message |
+| `/menu` | Display the command list |
 
----
+Commands are accepted only from the Telegram chat configured in `CHAT_ID` in `MailBotX-src/.env`.
 
-## 🚀 Main Features
+## Run the application
 
-### 1️⃣ Gmail Checking
-- Checks only **unread (UNSEEN) emails**  
-- Retrieves **From**, **Subject**, **Preview**, and **Timestamp**  
-- Sends messages in Telegram with **HTML formatting** and **inline button**  
-- Marks email as **read** after sending ✅  
-- Stores the last email (`last_email.json`)  
-- Updates statistics (`stats.json`)  
-
----
-
-### 2️⃣ Telegram Bot 🤖
-
-**Supported commands:**
-
-| Command       | Description |
-|---------------|-------------|
-| `/start`      | ▶ Enables email notifications |
-| `/stop`       | ⏸ Stops email notifications |
-| `/status`     | 📬 Shows whether notifications are enabled and the check interval |
-| `/test`       | ✅ Sends a test message |
-| `/menu`       | 📋 Shows all commands |
-| `/last`       | 📨 Shows the last received email |
-| `/stats`      | 📊 Shows statistics |
-
-**Example of a received message:**
-
-
-📬 NEW EMAIL RECEIVED
-
-👤 From:  
-Amazon
-
-📌 Subject:  
-Your order shipped
-
-⏰ Received:  
-14:32
-
-📝 Preview:  
-Your order has been shipped and will arrive tomorrow.
-
-**Inline button:**  
-📬 [Open Gmail](https://mail.google.com)
-
----
-
-### 3️⃣ JSON Files 📂
-
-- `bot_status.json` – stores whether the bot is active (`True/False`)  
-- `stats.json` – stores statistics about processed emails  
-- `last_email.json` – stores the last email for `/last` command  
-
----
-
-## ⚙️ Project Files
-
-| File | Description |
-|------|-------------|
-| `main.py` | Starts the Telegram bot and email checking loop |
-| `telegram_bot.py` | Handles Telegram commands and messages |
-| `gmail_service.py` | Connects to Gmail, checks for new emails, and sends them to Telegram |
-| `config.py` | Loads configuration and tokens from `.env` |
-| `.env` | Stores BOT_TOKEN, CHAT_ID, EMAIL_ADDRESS, EMAIL_PASSWORD |
-| `bot_status.json` | Stores bot status |
-| `stats.json` | Stores statistics |
-| `last_email.json` | Stores the last email |
-
----
-
-## 💻 Installation and Running
-
-### 1️⃣ Install Python 🐍
-
-Make sure you have **Python 3.10+** installed  
+From the repository root, install the dependencies and create the environment file as described in the [installation guide](../docs/installation.md). Then start the bot:
 
 ```bash
-python --version
-```
-
-### 2️⃣ Clone the Project 📂
-
-```bash
-git clone https://github.com/username/TV-Robot.git
-cd TV-Robot
-```
-
-### 3️⃣ Create Virtual Environment (recommended) 🌱
-
-```bash
-python -m venv venv
-# Linux / macOS
-source venv/bin/activate
-# Windows
-venv\Scripts\activate
-```
-
-### 4️⃣ Install Dependencies 📦
-
-```bash
-pip install -r requirements.txt
-```
-
-requirements.txt contains:
-
-```bash
-requests
-python-dotenv
-```
-
-#### 5️⃣ Configure .env 🔐
-Create a .env file in the root folder:
-
-```
-BOT_TOKEN=YOUR_TELEGRAM_BOT_TOKEN
-CHAT_ID=YOUR_CHAT_ID
-EMAIL_ADDRESS=your.email@gmail.com
-EMAIL_PASSWORD=your_app_password
-```
-
-⚠️ For Gmail, an App password is required if you have two-factor authentication enabled.
-
-#### 6️⃣ Run the Bot ▶️
-```bash
+cd MailBotX-src
 python main.py
 ```
 
-The bot runs in parallel:
+Keep the terminal open while the bot is running. Press `Ctrl+C` to stop it.
 
-- Telegram bot (listens for commands)  
-- Gmail loop (checks new emails every 10 minutes)  
+## Configuration
 
----
+Copy `.env.example` to `.env` inside `MailBotX-src/` and enter your Telegram token, private chat ID, Gmail address, and Gmail app password. Never commit or share `.env`.
 
-## 📜 License & Authorship
+## Runtime data
 
-This project is personal, developed by [KristiyanGeorgiev1996].  
+The bot creates `bot_status.json`, `stats.json`, and `last_email.json` in its current working directory. These files contain local state; `last_email.json` includes the most recent sender and subject. Do not commit or share these runtime files.
 
-Licensed under MIT – can be used freely, but always credit the author.  
+## Tests
 
-All tokens and passwords are stored in `.env` and **should not be pushed to GitHub**.
+The tests are kept in the separate `MailBotX-tests/` folder. See the [test suite README](../MailBotX-tests/READMe.md) for test setup and execution instructions.
 
----
+## License
 
-## ⚡ Notes
-
-- On Windows, use `python -m pip` instead of just `pip`.  
-- GitHub `.gitignore` should include:
-
-```
-.env
-pycache/
-*.pyc
-bot_status.json
-stats.json
-last_email.json
-```
-
-
-- The Telegram bot and Gmail checker run in parallel threads so they do not block each other.
+This project is distributed under the [MIT License](../LICENSE).
