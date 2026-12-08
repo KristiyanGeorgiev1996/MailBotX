@@ -14,7 +14,12 @@ def send_message(chat_id, message):
         "parse_mode": "HTML"
     }
 
-    requests.post(url, data=payload)
+    requests.post(url, data=payload, timeout=15)
+
+
+def is_authorized_chat(chat_id):
+    """Allow commands only from the configured owner chat."""
+    return bool(config.CHAT_ID) and str(chat_id) == str(config.CHAT_ID)
 
 
 def set_status(value):
@@ -161,9 +166,10 @@ def run_bot():
                 if message:
 
                     chat_id = message["chat"]["id"]
-                    text = message.get("text", "")
 
-                    handle_command(text.strip(), chat_id)
+                    if is_authorized_chat(chat_id):
+                        text = message.get("text", "")
+                        handle_command(text.strip(), chat_id)
 
                 last_update_id = update_id
 
