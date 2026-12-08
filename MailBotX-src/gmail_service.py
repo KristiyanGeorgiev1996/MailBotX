@@ -51,7 +51,8 @@ def send_telegram_message(message):
     try:
         response = requests.post(url, data=payload, timeout=15)
         response.raise_for_status()
-        return True
+        result = response.json()
+        return isinstance(result, dict) and result.get("ok") is True
     except Exception as e:
         # Do not log email content or Telegram response bodies; they can contain
         # private sender and message details.
@@ -104,4 +105,5 @@ def check_email():
                 print("Email left unread because Telegram delivery failed")
         mail.logout()
     except Exception as e:
-        print("Email check error:", e)
+        # Error details from mail servers may include account information.
+        print("Email check failed:", type(e).__name__)
