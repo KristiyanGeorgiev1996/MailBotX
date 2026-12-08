@@ -1,97 +1,93 @@
 # MailBotX
-📬 Telegram Email Notifier - Automatically sends Gmail emails to Telegram with rich formatting and inline buttons. Personal project with MIT license.
 
-![Bot Screenshot](Images/MailBotX-Image.png)
+📬 **Telegram Email Notifier** — a personal Python project that checks a Gmail inbox for unread messages and sends formatted notifications to a private Telegram chat.
 
-[MailBotX Docs / GitHub Pages](https://kristiyangeorgiev1996.github.io/MailBotX/)
+<p align="center">
+  <img src="https://img.shields.io/badge/Python-3.10%2B-blue" alt="Python 3.10 or later" />
+  <img src="https://img.shields.io/badge/Telegram-Bot-green" alt="Telegram bot" />
+  <img src="https://img.shields.io/github/license/KristiyanGeorgiev1996/MailBotX" alt="MIT license" />
+  <img src="https://img.shields.io/github/repo-size/KristiyanGeorgiev1996/MailBotX" alt="Repository size" />
+  <img src="https://img.shields.io/github/stars/KristiyanGeorgiev1996/MailBotX" alt="GitHub stars" />
+</p>
 
-![Python](https://img.shields.io/badge/Python-3.11-blue)
-![Telegram](https://img.shields.io/badge/Telegram-Bot-green)
-![License](https://img.shields.io/badge/License-MIT-yellow)
-<img src="https://img.shields.io/github/repo-size/KristiyanGeorgiev1996/MailBotX">
-![Stars](https://img.shields.io/github/stars/KristiyanGeorgiev1996/MailBotX)
+![MailBotX screenshot](Images/MailBotX-Image.png)
 
-MailBotX is a **Telegram bot** that automatically sends **new Gmail emails** as notifications directly to your Telegram chat.  
+[Project documentation](https://kristiyangeorgiev1996.github.io/MailBotX/) · [Installation](docs/installation.md) · [Usage](docs/usage.md) · [Environment setup](docs/env.md)
 
-It’s a personal project, designed for learning and automation purposes.  
+## Features
 
----
+- Checks Gmail for unread messages every 10 minutes over IMAP with SSL.
+- Sends the sender, subject, received time, and a short text preview to Telegram.
+- Formats notifications as HTML and includes a button that opens Gmail.
+- Supports `/start`, `/stop`, `/status`, `/last`, `/stats`, `/test`, and `/menu` commands.
+- Accepts commands only from the Telegram chat configured in `CHAT_ID`.
+- Marks an email as read only after the Telegram API accepts the notification.
+- Saves bot status, message counts, and the last successfully sent email in local JSON files.
 
-## 📌 Features
-
-- Sends unread Gmail emails to Telegram
-- HTML formatted messages with preview and timestamp
-- Inline button linking to Gmail
-- Commands: `/start`, `/stop`, `/status`, `/last`, `/stats`, `/test`, `/menu`
-- Logs statistics and last email in JSON files
-- Checks Gmail every 10 minutes
-
-![Bot Demo](docs/screenshots/bot_demo.gif)
-
----
-
-## 📁 Project Structure
+## Repository structure
 
 ```text
-MailBotX-src/
-│   ├─ main.py                  <- Starts the Telegram bot and Gmail checking loop
-│   ├─ telegram_bot.py          <- Handles Telegram commands and messaging
-│   ├─ gmail_service.py         <- Connects to Gmail, checks emails, sends notifications
-│   ├─ config.py                <- Loads configuration and tokens from .env
-│   ├─ .env                     <- Stores BOT_TOKEN, CHAT_ID, EMAIL_ADDRESS, EMAIL_PASSWORD
-│   ├─ bot_status.json          <- Stores bot status
-│   ├─ stats.json               <- Stores email statistics
-│   ├─ last_email.json          <- Stores last email
-MailBotX-tests/
-│   ├── test_api_contract.py    <- Contract test
-│   ├── test_e2e.py             <- End to End tests
-│   ├── test_negative.py        <- Negative tests
-│   ├── test_regression.py      <- Regression tests
-│   ├── test_unit.py            <- Unit tests
+MailBotX/
+├── Images/
+│   └── MailBotX-Image.png
+├── MailBotX-src/
+│   ├── .env.example
+│   ├── README.md
+│   ├── bot_status.json.example
+│   ├── config.py
+│   ├── gmail_service.py
+│   ├── last_email.json.example
+│   ├── main.py
+│   ├── requirements.txt
+│   ├── stats.json.example
+│   └── telegram_bot.py
+├── MailBotX-tests/
+│   ├── README.md
+│   ├── test_api_contract.py
+│   ├── test_e2e.py
+│   ├── test_negative.py
+│   ├── test_regression.py
+│   ├── test_unit.py
 │   └── screenshots/
-│       ├── Screenshot-1-Unit-Tests.png
-│       ├── Screenshot-2-Test-API-Contract.png
-│       ├── Screenshot-3-Test-Negative.png
-│       ├── Screenshot-4-Test-Regression.png
-│       └── Screenshot-5-Test-E2E.png
-├─ docs/                    <- Documentation folder
-│   ├─ index.md             <- Landing page
-│   ├─ installation.md      <- Installation guide
-│   ├─ usage.md             <- How to use the bot
-│   ├─ env.md               <- .env setup guide
-│   ├─ screenshots/         <- Screenshots and GIFs
-│
-└── README.md
+├── docs/
+│   ├── README.md
+│   ├── env.md
+│   ├── index.md
+│   ├── installation.md
+│   ├── usage.md
+│   └── screenshots/
+├── .gitignore
+└── LICENSE
 ```
----
 
-## ⚙️ Installation
+## Installation and configuration
 
-See full instructions in the [Installation guide](docs/installation.md) in the Docs folder.
+Follow the [installation guide](docs/installation.md). In short:
 
----
+1. Clone the repository and create a Python virtual environment.
+2. Install dependencies with `python -m pip install -r MailBotX-src/requirements.txt` from the repository root.
+3. Copy `MailBotX-src/.env.example` to `MailBotX-src/.env` and set your Telegram and Gmail credentials.
+4. Start the bot from its application directory:
 
-## 💻 Usage
+   ```bash
+   cd MailBotX-src
+   python main.py
+   ```
 
-Check the [Usage guide](docs/usage.md) for commands and instructions to run the bot.
+The bot writes its runtime JSON files into `MailBotX-src/`. These are generated local state and should not be committed.
 
----
+See [Environment setup](docs/env.md) for variable descriptions and [Usage](docs/usage.md) for commands and behavior.
 
-## 🔗 Documentation / GitHub Pages
+## Tests
 
-All Markdown files with GIF are available as a landing page:
+Automated tests and their screenshots are in [`MailBotX-tests/`](MailBotX-tests/). See the [test suite README](MailBotX-tests/README.md) for details.
 
-[MailBotX Docs / GitHub Pages](https://KristiyanGeorgiev1996.github.io/MailBotX/)
+## Security
 
----
+- Keep `MailBotX-src/.env` private. It contains the Telegram token and Gmail credentials.
+- `CHAT_ID` is used as the authorized Telegram chat as well as the notification destination.
+- Runtime JSON files include email metadata; do not share or commit them.
 
-## ⚠️ Security
+## License
 
-- Never upload `.env` with your credentials to GitHub.  
-- Use `.env.example` with placeholder values.
-
----
-
-## 📜 License
-
-MIT License – free to use, but always credit the author.
+This project is distributed under the [MIT License](LICENSE).
