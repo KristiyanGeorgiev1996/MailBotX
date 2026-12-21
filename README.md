@@ -91,4 +91,3 @@ Automated tests and their screenshots are in [`MailBotX-tests/`](MailBotX-tests/
 ## License
 
 This project is distributed under the [MIT License](LICENSE).
-
